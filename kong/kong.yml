@@ -1,6 +1,5 @@
 _format_version: '2.1'
 _transform: true
-
 ###
 ### Consumers / Users
 ###
@@ -15,7 +14,6 @@ consumers:
   - username: service_role
     keyauth_credentials:
       - key: $SUPABASE_SERVICE_KEY
-
 ###
 ### Access Control List
 ###
@@ -24,7 +22,6 @@ acls:
     group: anon
   - consumer: service_role
     group: admin
-
 ###
 ### API Routes
 ###
@@ -57,7 +54,6 @@ services:
           - /auth/v1/authorize
     plugins:
       - name: cors
-
   ## Secure Auth routes
   - name: auth-v1
     _comment: 'GoTrue: /auth/v1/* -> http://auth:9999/*'
@@ -78,7 +74,6 @@ services:
           allow:
             - admin
             - anon
-
   # Secure REST routes
   - name: rest-v1
     _comment: 'PostgREST: /rest/v1/* -> http://rest:3000/*'
@@ -99,7 +94,6 @@ services:
           allow:
             - admin
             - anon
-
   ## Secure GraphQL routes
   - name: graphql-v1
     _comment: 'PostgREST: /graphql/v1/* -> http://rest:3000/rpc/graphql'
@@ -125,7 +119,6 @@ services:
           allow:
             - admin
             - anon
-
   ## Secure Realtime routes
   - name: realtime-v1-ws
     _comment: 'Realtime: /realtime/v1/* -> ws://realtime:4000/socket/*'
@@ -179,7 +172,6 @@ services:
           - /storage/v1/
     plugins:
       - name: cors
-
   ## Edge Functions routes
   - name: functions-v1
     _comment: 'Edge Functions: /functions/v1/* -> http://functions:9000/*'
@@ -191,17 +183,17 @@ services:
           - /functions/v1/
     plugins:
       - name: cors
-
   ## Analytics routes
   - name: analytics-v1
     _comment: 'Analytics: /analytics/v1/* -> http://analytics:4000/*'
+    host: $ANALYTICS_HOST
+    port: $ANALYTICS_PORT
     url: http://$ANALYTICS_HOST:$ANALYTICS_PORT/
     routes:
       - name: analytics-v1-all
         strip_path: true
         paths:
           - /analytics/v1/
-
   ## Secure Database routes
   - name: meta
     _comment: 'pg-meta: /pg/* -> http://meta:8080/*'
@@ -220,7 +212,6 @@ services:
           hide_groups_header: true
           allow:
             - admin
-
     ## Block access to /api/mcp
   - name: mcp-blocker
     _comment: 'Block direct access to /api/mcp'
@@ -235,7 +226,6 @@ services:
         config:
           status_code: 403
           message: "Access is forbidden."
-
   ## MCP endpoint - local access
   - name: mcp
     _comment: 'MCP: /mcp -> http://studio:3000/api/mcp (local access)'
@@ -262,7 +252,6 @@ services:
       #      - 127.0.0.1
       #      - ::1
       #    deny: []
-
   ## Protected Dashboard - catch all remaining routes
   - name: dashboard
     _comment: 'Studio: /* -> http://studio:3000/*'
